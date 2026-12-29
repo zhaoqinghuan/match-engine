@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package orderpb;
+option go_package = "match-engine/proto;orderpb";
+
+service OrderService {
+    rpc PlaceOrder (OrderRequest) returns (OrderResponse);
+}
+
+message OrderRequest {
+    string user_id = 1;
+    string symbol = 2;
+    double price = 3;
+    double quantity = 4;
+    string side = 5; // buy/sell
+}
+
+message OrderResponse {
+    string order_id = 1;
+    string status = 2;
+}
